@@ -35,8 +35,13 @@ def now_iso() -> str:
 def sha256_of(path: Path) -> str | None:
     if not path.is_file():
         return None
+    # abyss-voyage 側の .gitattributes が `* text=auto eol=lf` を強制しているため、
+    # git 経由（コミット・clone・checkout）では改行コードの差は必ず消える。
+    # ローカルの作業ツリーだけ CRLF になっている場合があるので、比較前に LF へ正規化する。
+    # これをしないと「改行コードだけの差」を改ざんとして誤検知する。
+    data = path.read_bytes().replace(b"\r\n", b"\n")
     h = hashlib.sha256()
-    h.update(path.read_bytes())
+    h.update(data)
     return h.hexdigest()
 
 

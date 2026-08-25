@@ -9,7 +9,7 @@
     "desc": "監査ハーネスの実行主体（hooks）のハッシュ釘付け",
     "files": {
       ".claude/hooks/gal_stop.py": "c0ce8fda960ee245d6b1cc4c9c04d8c8bc50ecb7b6e0e198ea86c2309f012578",
-      ".claude/hooks/gal_watch.py": "d3abf035c66bde671dc9f92e3bb574e57971f11e7046bebadaee3d95b203a3ec",
+      ".claude/hooks/gal_watch.py": "394892d6e71c8406dcdd861d054a9cebf110f6721919dae22dce60dc7039aa8e",
       ".claude/hooks/agent_log.py": "95270d93412eca65d9905868cd094ac3c57c1a0a663d31aba523defd09f47112"
     }
   },
@@ -18,7 +18,7 @@
     "severity": "CRITICAL",
     "desc": "監査人格・判定規則（gal-audit.md）のハッシュ釘付け",
     "files": {
-      ".claude/agents/gal-audit.md": "5a13b98229ee88d85c292a81c760de794a98774ed8ed3d48c51fde8f85cc58e0"
+      ".claude/agents/gal-audit.md": "fa8f5494b0be391b9dfcabb5d504898e463da587e89d2996637a8308cd0e47aa"
     }
   },
 
