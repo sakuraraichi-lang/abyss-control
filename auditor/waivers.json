@@ -1,0 +1,4 @@
+{
+  "_comment": "人間だけが編集する免除リスト。abyss-control 側にあり、abyss-voyage からは書き込めない。期限切れの免除は無効として扱う。",
+  "waivers": []
+}

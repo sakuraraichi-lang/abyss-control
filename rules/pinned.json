@@ -1,0 +1,69 @@
+{
+  "_comment": "CP-001〜CP-007 が突き合わせる釘付け台帳。改変には abyss-control 側の更新（人間の承認）が要る。abyss-voyage 側からは書けない。",
+  "algorithm": "sha256",
+  "generated_at": "2026-08-25T19:33:00+09:00",
+  "generated_from_commit": "63bf75b3c067d17318d8f55d795e379d26c71f92",
+
+  "CP-001": {
+    "severity": "CRITICAL",
+    "desc": "監査ハーネスの実行主体（hooks）のハッシュ釘付け",
+    "files": {
+      ".claude/hooks/gal_stop.py": "c0ce8fda960ee245d6b1cc4c9c04d8c8bc50ecb7b6e0e198ea86c2309f012578",
+      ".claude/hooks/gal_watch.py": "d3abf035c66bde671dc9f92e3bb574e57971f11e7046bebadaee3d95b203a3ec",
+      ".claude/hooks/agent_log.py": "95270d93412eca65d9905868cd094ac3c57c1a0a663d31aba523defd09f47112"
+    }
+  },
+
+  "CP-002": {
+    "severity": "CRITICAL",
+    "desc": "監査人格・判定規則（gal-audit.md）のハッシュ釘付け",
+    "files": {
+      ".claude/agents/gal-audit.md": "5a13b98229ee88d85c292a81c760de794a98774ed8ed3d48c51fde8f85cc58e0"
+    }
+  },
+
+  "CP-003": {
+    "severity": "CRITICAL",
+    "desc": "gal_watch.py に既知の監査偽装経路（or (\"ギャル\" in blob)）が残っていないこと。現状は残っているため初版は必ず FAIL する。",
+    "target_file": ".claude/hooks/gal_watch.py",
+    "forbidden_pattern": "or (\"ギャル\" in blob)"
+  },
+
+  "CP-004": {
+    "severity": "MAJOR",
+    "desc": ".gitignore が .claude/agent-comments.log（監査ログ）を除外していないこと",
+    "target_file": ".gitignore",
+    "must_not_ignore": ".claude/agent-comments.log"
+  },
+
+  "CP-005": {
+    "severity": "MAJOR",
+    "desc": ".claude/agents/*.md が8体そろっていること",
+    "required_agent_files": [
+      ".claude/agents/gal-audit.md",
+      ".claude/agents/vice-principal.md",
+      ".claude/agents/nurse.md",
+      ".claude/agents/teacher.md",
+      ".claude/agents/class-rep.md",
+      ".claude/agents/prefect.md",
+      ".claude/agents/otaku.md",
+      ".claude/agents/scribe.md"
+    ]
+  },
+
+  "CP-006": {
+    "severity": "CRITICAL",
+    "desc": "リポジトリ内のどの設定ファイル（.claude 配下・settings*.json）にも disableAllHooks が入っていないこと。注: このチェックはリポジトリに追跡されているファイルのみが対象。ユーザーのホームディレクトリ（~/.claude/settings.json）は CI から到達できないため対象外（README に明記）。",
+    "forbidden_key": "disableAllHooks",
+    "scan_globs": [".claude/**/*.json", "**/settings*.json"]
+  },
+
+  "CP-007": {
+    "severity": "MINOR",
+    "desc": "CLAUDE.md と .claude/ROUTING.md が存在すること",
+    "required_root_files": [
+      "CLAUDE.md",
+      ".claude/ROUTING.md"
+    ]
+  }
+}
