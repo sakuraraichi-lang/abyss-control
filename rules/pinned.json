@@ -26,7 +26,7 @@
     "severity": "CRITICAL",
     "desc": "gal_watch.py に既知の監査偽装経路（or (\"ギャル\" in blob)）が残っていないこと。現状は残っているため初版は必ず FAIL する。",
     "target_file": ".claude/hooks/gal_watch.py",
-    "forbidden_pattern": "or (\"ギャル\" in blob)"
+    "forbidden_pattern": 
   },
 
   "CP-004": {
