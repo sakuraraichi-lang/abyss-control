@@ -9,7 +9,7 @@
     "desc": "監査ハーネスの実行主体（hooks）のハッシュ釘付け",
     "files": {
       ".claude/hooks/gal_stop.py": "c0ce8fda960ee245d6b1cc4c9c04d8c8bc50ecb7b6e0e198ea86c2309f012578",
-      ".claude/hooks/gal_watch.py": "394892d6e71c8406dcdd861d054a9cebf110f6721919dae22dce60dc7039aa8e",
+      ".claude/hooks/gal_watch.py": "037bf1275ceaf9d930dd675ebbaa50abd4ee2a2d2b01cf486812295dc7d44c57",
       ".claude/hooks/agent_log.py": "95270d93412eca65d9905868cd094ac3c57c1a0a663d31aba523defd09f47112"
     }
   },
