@@ -1,6 +1,5 @@
 {
   "waivers": [
-    { "id": "CP-003", "reason": "監査を通ったフリができる抜け穴。修正は承認待ち", "approved_by": "human", "expires": "2026-09-30" },
     { "id": "CP-004", "reason": "会話の記録が変更履歴に残らない。修正は承認待ち", "approved_by": "human", "expires": "2026-09-30" }
   ]
 }
